@@ -9,8 +9,8 @@ volumes:
 services:
   cache:
     restart: unless-stopped
-    image: redis:8.8.4-alpine
-    command: redis-server --loglevel warning
+    image: valkey/valkey:9.2.2-alpine3.25
+    command: valkey-server --appendonly yes
     ports:
       - 6379:6379
     volumes:
